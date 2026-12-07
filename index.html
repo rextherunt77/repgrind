@@ -176,7 +176,7 @@ textarea{width:100%;background:#151a20;color:var(--txt);border:1px solid var(--l
 .pbl span:first-child{transform:none}.pbl span:last-child{transform:translateX(-100%)}
 .pbl span.hit{color:var(--txt);font-weight:700}
 #tap .pbw{width:84%;margin-top:18px}
-.mopen{display:block;width:100%;margin-top:8px;padding:10px;border:1px dashed #3a424d;background:transparent;border-radius:10px}#movCloud{margin-top:6px}.mcg{margin-top:8px}.mcg>div{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}.mcg button{min-height:0;padding:5px 9px;margin:0 4px 4px 0;font-size:13px;border-radius:14px;background:#262c35}.mcg button.met::after{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--acc);margin-left:6px;vertical-align:middle}.mcg button.met.on::after{background:var(--ink)}.mcgl{font-size:12px;color:var(--mut);margin:2px 0 0}.mcgl::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--acc);margin-right:6px;vertical-align:middle}.mcg button.on{background:var(--acc);color:var(--ink);font-weight:700}
+.mopen{display:block;width:100%;margin-top:8px;padding:13px;border:2px solid var(--acc);background:#2b1a05;color:var(--acc);font-weight:700;font-size:15px;border-radius:12px}#movCloud{margin-top:6px}.mcg{margin-top:8px}.mcg>div{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}.mcg button{min-height:0;padding:5px 9px;margin:0 4px 4px 0;font-size:13px;border-radius:14px;background:#262c35}.mcg button.met::after{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--acc);margin-left:6px;vertical-align:middle}.mcg button.met.on::after{background:var(--ink)}.mcgl{font-size:12px;color:var(--mut);margin:2px 0 0}.mcgl::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--acc);margin-right:6px;vertical-align:middle}.mcg button.on{background:var(--acc);color:var(--ink);font-weight:700}
 .dbox p{white-space:pre-line}#appsTxt{color:var(--mut);font-size:13px;margin:0 0 12px}.aico{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:var(--acc,#ff8c00);margin-right:10px}.btnlink{display:inline-flex;align-items:center;padding:8px 14px;border-radius:10px;background:#262c35;color:var(--txt,#e8eaed);text-decoration:none;font-weight:600}.helpq{float:right;width:26px;height:26px;border-radius:50%;background:#262c35;color:var(--acc);text-align:center;line-height:26px;text-decoration:none;font-size:15px;letter-spacing:0}
 #tour{position:fixed;inset:0;z-index:20}#tourHole{position:fixed;border-radius:12px;box-shadow:0 0 0 9999px rgba(0,0,0,.72);border:2px solid var(--acc);transition:all .25s;pointer-events:none}
 #tourBox{position:fixed;left:12px;right:12px;background:#1b2027;border:1px solid var(--acc);border-radius:14px;padding:14px;font-size:15px;line-height:1.45}#tourBox .tb{display:flex;justify-content:space-between;align-items:center;margin-top:10px}#tourBox small{color:var(--mut)}
@@ -698,7 +698,7 @@ function saveFile(name,text,type){
 window.RC_ask=ask;window.RC_saveFile=saveFile;
 
 const $=id=>document.getElementById(id);
-const APP_VERSION='2.15.0'; // keep in step with CHANGELOG.md
+const APP_VERSION='2.15.1'; // keep in step with CHANGELOG.md
 $('ver').textContent='v'+APP_VERSION;
 const MAXL=8;
 let L={},order=[],sel=0,sid=0,st={s:0,e:0,cap:0,b:0},fetchT=0,busy=false,dirty=true,hist=[],pend={};
@@ -1303,7 +1303,8 @@ const MOVES=[['Gymnastics',['Pull-ups','Chest-to-bar','Toes-to-bar','Push-ups','
   ['Kettlebell & dumbbell',['KB Swings RUS','KB Swings USA','Goblet squats','DB snatches','Devil press']],['Cardio',['Run','Row','Bike','Ski']]];
 const movList=()=>$('movN').value.split(',').map(x=>x.trim()).filter(Boolean);
 var movOpenF=false;
-function movSync(){const m=$('mode').value,on=m==3||m==4;$('movOpen').textContent=movOpenF?T('Hide movements'):T('+ Add movement');$('movCloud').style.display=on&&movOpenF?'':'none'}
+function movPlace(m){const o=$('movOpen'),c=$('movCloud'),cb=$('chipBox');if(m==3){if(o.parentNode!==cb){const r=cb.querySelector('.row');cb.insertBefore(o,r);cb.insertBefore(c,r)}}else{const n=$('modeNote');if(o.parentNode!==n.parentNode){n.parentNode.insertBefore(o,n);n.parentNode.insertBefore(c,n)}}}
+function movSync(){const m=$('mode').value,on=m==3||m==4;movPlace(+m);$('movOpen').textContent=movOpenF?T('Hide movements'):T('+ Add movement');$('movCloud').style.display=on&&movOpenF?'':'none'}
 function recentGet(){try{return JSON.parse(localStorage.getItem('rc_recent')||'[]')}catch(e){return[]}}
 function recentAdd(m){try{localStorage.setItem('rc_recent',JSON.stringify([m,...recentGet().filter(x=>x!=m)].slice(0,5)))}catch(e){}}
 $('movOpen').onclick=()=>{movOpenF=!movOpenF;movSync()};
@@ -1334,6 +1335,7 @@ $('movAddIn').addEventListener('keydown',e=>{if(e.key=='Enter'){e.preventDefault
 $('movN').addEventListener('input',movCloud);$('chipL').addEventListener('input',movCloud);$('mode').addEventListener('change',movCloud);movCloud();
 // ---------- F-012: What's new, in plain words; shown once after an update and always in Settings ----------
 const NEWS=[
+ ['2.15.1',['In a Chipper the + Add movement button sits right under the movement list, with Your own movement below it. The button is now orange and easier to notice.'],['Chipperissä + Lisää liike -painike on heti liikelistan alla ja Oma liike sen alla. Painike on nyt oranssi ja helpompi huomata.']],
  ['2.15.0',['New Ladder workout: pick up to 12 movements in order and the app builds the rounds. Round 1 is 1 of movement 1; round 2 is 2 of movement 2, then 1 of movement 1; and so on. With 12 movements that is 364 reps (the 12 Days of Christmas workout).'],['Uusi Porras-treeni: valitse enintään 12 liikettä järjestyksessä ja sovellus rakentaa kierrokset. Kierros 1 on 1 × liike 1; kierros 2 on 2 × liike 2, sitten 1 × liike 1; ja niin edelleen. 12 liikkeellä toistoja on 364 (12 joulupäivää -treeni).']],
  ['2.14.2',['A Chipper can now have up to 10 movements, and a message tells you when the list is full. The free-text field is called Your own movement.'],['Chipperissä voi nyt olla enintään 10 liikettä, ja viesti kertoo kun lista on täynnä. Vapaa tekstikenttä on nimeltään Oma liike.']],
  ['2.14.1',['The movement list is hidden until you tap + Add movement, and in a Chipper you can add the same movement more than once (shown as Pull-ups ×2). Recently used movements are shown first.'],['Liikelista on piilossa kunnes painat + Lisää liike, ja Chipperissä saman liikkeen voi lisätä useammin kuin kerran (näkyy muodossa Leuanvedot ×2). Viimeksi käytetyt liikkeet näkyvät ensin.']],
