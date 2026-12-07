@@ -176,7 +176,7 @@ textarea{width:100%;background:#151a20;color:var(--txt);border:1px solid var(--l
 .pbl span:first-child{transform:none}.pbl span:last-child{transform:translateX(-100%)}
 .pbl span.hit{color:var(--txt);font-weight:700}
 #tap .pbw{width:84%;margin-top:18px}
-.mopen{display:block;width:100%;margin-top:8px;padding:13px;border:2px solid var(--acc);background:#2b1a05;color:var(--acc);font-weight:700;font-size:15px;border-radius:12px}#movCloud{margin-top:6px}.mcg{margin-top:8px}.mcg>div{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}.mcg button{min-height:0;padding:5px 9px;margin:0 4px 4px 0;font-size:13px;border-radius:14px;background:#262c35}.mcg button.met::after{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--acc);margin-left:6px;vertical-align:middle}.mcg button.met.on::after{background:var(--ink)}.mcgl{font-size:12px;color:var(--mut);margin:2px 0 0}.mcgl::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--acc);margin-right:6px;vertical-align:middle}.mcg button.on{background:var(--acc);color:var(--ink);font-weight:700}
+.lrow{display:flex;align-items:center;gap:10px;padding:6px 10px;margin-top:5px;border:1px solid var(--line);border-radius:10px;background:#14181d}.lrow b{width:22px;color:var(--acc)}.lrow span{flex:1;font-weight:600}.lrow button{min-height:0;padding:3px 10px;border-radius:8px;background:#262c35}.mopen{display:block;width:100%;margin-top:8px;padding:13px;border:2px solid var(--acc);background:#2b1a05;color:var(--acc);font-weight:700;font-size:15px;border-radius:12px}#movCloud{margin-top:6px}.mcg{margin-top:8px}.mcg>div{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}.mcg button{min-height:0;padding:5px 9px;margin:0 4px 4px 0;font-size:13px;border-radius:14px;background:#262c35}.mcg button.met::after{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--acc);margin-left:6px;vertical-align:middle}.mcg button.met.on::after{background:var(--ink)}.mcgl{font-size:12px;color:var(--mut);margin:2px 0 0}.mcgl::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--acc);margin-right:6px;vertical-align:middle}.mcg button.on{background:var(--acc);color:var(--ink);font-weight:700}
 .dbox p{white-space:pre-line}#appsTxt{color:var(--mut);font-size:13px;margin:0 0 12px}.aico{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:var(--acc,#ff8c00);margin-right:10px}.btnlink{display:inline-flex;align-items:center;padding:8px 14px;border-radius:10px;background:#262c35;color:var(--txt,#e8eaed);text-decoration:none;font-weight:600}.helpq{float:right;width:26px;height:26px;border-radius:50%;background:#262c35;color:var(--acc);text-align:center;line-height:26px;text-decoration:none;font-size:15px;letter-spacing:0}
 #tour{position:fixed;inset:0;z-index:20}#tourHole{position:fixed;border-radius:12px;box-shadow:0 0 0 9999px rgba(0,0,0,.72);border:2px solid var(--acc);transition:all .25s;pointer-events:none}
 #tourBox{position:fixed;left:12px;right:12px;background:#1b2027;border:1px solid var(--acc);border-radius:14px;padding:14px;font-size:15px;line-height:1.45}#tourBox .tb{display:flex;justify-content:space-between;align-items:center;margin-top:10px}#tourBox small{color:var(--mut)}
@@ -502,7 +502,7 @@ body.tabbed #pWod .btns{margin-top:0}#bGo{width:100%;min-height:64px;font-size:2
     <div id="chipBox" style="display:none;flex-basis:100%;width:100%"><input id="chipL" type="hidden"><div id="chipRows"></div><div class="row" style="margin-top:8px"><input id="movAddIn" style="flex:1;min-width:0"><button id="movAddBtn" type="button">Add</button></div><div class="note" id="chipSum" style="margin-top:6px"></div></div>
   <div id="ivBox" style="display:none"><div class="srow"><span class="sl">Work (seconds)</span><span class="sst"><button type="button" class="sb" data-for="ivW" data-d="-1" aria-label="−">−</button><input type="number" inputmode="decimal" id="ivW" min="5" max="600" value="20" data-step="5"><button type="button" class="sb" data-for="ivW" data-d="1" aria-label="+">+</button></span></div><div class="srow"><span class="sl">Rest (seconds)</span><span class="sst"><button type="button" class="sb" data-for="ivR" data-d="-1" aria-label="−">−</button><input type="number" inputmode="decimal" id="ivR" min="0" max="600" value="10" data-step="5"><button type="button" class="sb" data-for="ivR" data-d="1" aria-label="+">+</button></span></div><div class="srow"><span class="sl">Rounds</span><span class="sst"><button type="button" class="sb" data-for="ivN" data-d="-1" aria-label="−">−</button><input type="number" inputmode="decimal" id="ivN" min="1" max="60" value="8" data-step="1"><button type="button" class="sb" data-for="ivN" data-d="1" aria-label="+">+</button></span></div></div>
   <div class="tot"><span>Total</span><b id="totV">–</b></div>
-  <div id="ladList" class="note" style="display:none"></div>
+  <div id="ladList" style="display:none"></div>
   <button type="button" id="movOpen" class="mopen" style="display:none"></button>
   <div id="movCloud" style="display:none"></div>
   <div class="note" id="modeNote" style="margin-top:8px"></div>
@@ -698,7 +698,7 @@ function saveFile(name,text,type){
 window.RC_ask=ask;window.RC_saveFile=saveFile;
 
 const $=id=>document.getElementById(id);
-const APP_VERSION='2.15.3'; // keep in step with CHANGELOG.md
+const APP_VERSION='2.15.4'; // keep in step with CHANGELOG.md
 $('ver').textContent='v'+APP_VERSION;
 const MAXL=8;
 let L={},order=[],sel=0,sid=0,st={s:0,e:0,cap:0,b:0},fetchT=0,busy=false,dirty=true,hist=[],pend={};
@@ -902,7 +902,7 @@ function metSets(){const m=+$('mode').value;let s=[];
   else if(m==4){const parts=($('sch').value.match(/\d+/g)||[]).map(Number).filter(x=>x>0).slice(0,12),nm=$('movN').value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,6);
     parts.forEach(p=>nm.forEach(n=>s.push([p,n])))}
   return s}
-function metUpd(){const m=+$('mode').value,row=$('metRow');if(m!=3&&m!=4){row.style.display='none';return}
+function metUpd(){const m=+$('mode').value,row=$('metRow');if(m!=3&&m!=4||(m==4&&$('dl').value=='1')){row.style.display='none';return}
   const s=metSets();if(!s.length){row.style.display='none';return}row.style.display='';
   const bad=[...new Set(s.filter(x=>!x[0]||!metId(x[1])).map(x=>x[1]))],a=$('metLink'),n=$('metNote');
   if(bad.length){a.removeAttribute('href');a.style.opacity=.45;n.textContent=T('METGrind counts air squats, wall balls, lunges, burpees (also jump burpees) and kettlebell swings (Russian or American). Not yet: ')+bad.join(', ')}
@@ -925,7 +925,7 @@ function wTotal(){const m=W.m;let t='–';
   else if(m==5)t=fmt(W.cap)+' · '+T('{0} rounds',Math.max(1,Math.round(W.cap/Math.max(1,W.wk+W.rs))));
   $('totV').textContent=t;document.querySelectorAll('#modeChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.v==(m==4&&W.dl?'4L':String(m))))}
 function wUI(send){W=wRead();wTotal();const m=W.m,sh=(id,v)=>{$(id).style.display=v?'':'none'};
-  sh('capBox',m==1||m==2);sh('rrBox',m==0||m==1);sh('tgtBox',m==0||(m==3&&!W.list.length));sh('chipBox',m==3);sh('movOpen',m==3||m==4);movSync();$('movAddIn').placeholder=T('Your own movement');chipRows();$('chipSum').textContent=W.list.length?T(W.list.some(x=>x[2])?'{0} movements · {1} presses in total':'{0} movements · {1} reps in total',W.list.length,W.target):T('Optional: a list makes each movement a set of its own.');sh('emBox',m==2);sh('schBox',m==4&&!W.dl);const ll=$('ladList');ll.style.display=m==4&&W.dl?'':'none';if(m==4&&W.dl)ll.textContent=W.names.length?W.names.map((n,i)=>(i+1)+' '+n).join(' · '):T('Pick the movements in order: movement 1 is the first.');sh('ivBox',m==5);$('mov').disabled=W.names.length>0;
+  sh('capBox',m==1||m==2);sh('rrBox',m==0||m==1);sh('tgtBox',m==0||(m==3&&!W.list.length));sh('chipBox',m==3);sh('movOpen',m==3||m==4);movSync();$('movAddIn').placeholder=T('Your own movement');chipRows();$('chipSum').textContent=W.list.length?T(W.list.some(x=>x[2])?'{0} movements · {1} presses in total':'{0} movements · {1} reps in total',W.list.length,W.target):T('Optional: a list makes each movement a set of its own.');sh('emBox',m==2);sh('schBox',m==4&&!W.dl);const ll=$('ladList');ll.style.display=m==4&&W.dl?'':'none';if(m==4&&W.dl){if(W.names.length)ll.innerHTML=W.names.map((n,i)=>`<div class="lrow"><b>${i+1}</b><span>${esc(n)}</span><button type="button" data-i="${i}" aria-label="×">×</button></div>`).join('');else ll.textContent=T('Pick the movements in order: movement 1 is the first.')}sh('ivBox',m==5);$('mov').disabled=W.names.length>0;
   $('modeNote').textContent=T(m==4&&W.dl?W_NOTE[6]:W_NOTE[m]);metUpd();dirty=true;
   if(send&&st.s==0)cmd('wod',wQS(W))}   // so that a workout started by the first rep uses this set-up
 // the set-up that counts: the selector while nothing runs, otherwise what the counter reports
@@ -1305,10 +1305,15 @@ const MOVES=[['Gymnastics',['Pull-ups','Chest-to-bar','Toes-to-bar','Push-ups','
   ['Kettlebell & dumbbell',['KB Swings RUS','KB Swings USA','Goblet squats','DB snatches','Devil press']],['Cardio',['Run','Row','Bike','Ski']]];
 const movList=()=>$('movN').value.split(',').map(x=>x.trim()).filter(Boolean);
 var movOpenF=false;
-function movPlace(m){const o=$('movOpen'),c=$('movCloud'),cb=$('chipBox');if(m==3){if(o.parentNode!==cb){const r=cb.querySelector('.row');cb.insertBefore(o,r);cb.insertBefore(c,r)}}else{const n=$('modeNote');if(o.parentNode!==n.parentNode){n.parentNode.insertBefore(o,n);n.parentNode.insertBefore(c,n)}}}
+function movPlace(m){const o=$('movOpen'),c=$('movCloud'),cb=$('chipBox'),l=$('ladList');
+  if(m==3){if(o.parentNode!==cb){const r=cb.querySelector('.row');cb.insertBefore(o,r);cb.insertBefore(c,r)}return}
+  const lad=m==4&&$('dl').value=='1',n=lad?document.querySelector('.tot'):$('modeNote');
+  if(c.nextSibling===n&&o.nextSibling===c&&(!lad||l.nextSibling===o))return;
+  const p=n.parentNode;if(lad)p.insertBefore(l,n);p.insertBefore(o,n);p.insertBefore(c,n)}
 function movSync(){const m=$('mode').value,on=m==3||m==4;movPlace(+m);$('movOpen').textContent=movOpenF?T('Hide movements'):T('+ Add movement');$('movCloud').style.display=on&&movOpenF?'':'none'}
 function recentGet(){try{return JSON.parse(localStorage.getItem('rc_recent')||'[]')}catch(e){return[]}}
 function recentAdd(m){try{localStorage.setItem('rc_recent',JSON.stringify([m,...recentGet().filter(x=>x!=m)].slice(0,5)))}catch(e){}}
+$('ladList').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b||$('mode').disabled)return;const l=movList();l.splice(+b.dataset.i,1);$('movN').value=l.join(', ');if(l.length)$('mov').value=l.length;['mov','movN'].forEach(id=>$(id).dispatchEvent(new Event('change',{bubbles:true})))});
 $('movOpen').onclick=()=>{movOpenF=!movOpenF;movSync()};
 function movCloud(){const on=($('mode').value==3?chipParse($('chipL').value).map(x=>x[1]):movList()).map(x=>x.toLowerCase()),cnt=n=>on.filter(y=>y==n.toLowerCase()).length;
   const rc=recentGet(),rcH=rc.length?`<div class="mcg"><div>${T('Recent')}</div>${rc.map(m=>`<button type="button" data-m="${esc(m)}" class="${on.includes(m.toLowerCase())?'on':''}">${esc(m)}${$('mode').value==3&&cnt(m)>1?' ×'+cnt(m):''}</button>`).join('')}</div>`:'';
@@ -1337,6 +1342,7 @@ $('movAddIn').addEventListener('keydown',e=>{if(e.key=='Enter'){e.preventDefault
 $('movN').addEventListener('input',movCloud);$('chipL').addEventListener('input',movCloud);$('mode').addEventListener('change',movCloud);movCloud();
 // ---------- F-012: What's new, in plain words; shown once after an update and always in Settings ----------
 const NEWS=[
+ ['2.15.4',['The Ladder movements are listed one per row (1, 2, 3 …) above the Add movement button, with × to remove one.'],['Portaan liikkeet näkyvät yksi per rivi (1, 2, 3 …) Lisää liike -painikkeen yläpuolella, ja × poistaa liikkeen.']],
  ['2.15.3',['For time with rounds: the Total line shows how the target splits into rounds, for example 35 reps · 3 × 11 + 2.'],['Ajalle kierroksilla: Yhteensä-rivi näyttää miten tavoite jakautuu kierroksiin, esimerkiksi 35 toistoa · 3 × 11 + 2.']],
  ['2.15.2',['The Ladder workout shows its sets as a Christmas tree: round 1 at the top with a star, round 12 at the bottom.'],['Porras-treeni näyttää sarjat joulukuusena: kierros 1 ylhäällä tähden alla, kierros 12 alimpana.']],
  ['2.15.1',['In a Chipper the + Add movement button sits right under the movement list, with Your own movement below it. The button is now orange and easier to notice.'],['Chipperissä + Lisää liike -painike on heti liikelistan alla ja Oma liike sen alla. Painike on nyt oranssi ja helpompi huomata.']],
