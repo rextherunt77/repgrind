@@ -698,7 +698,7 @@ function saveFile(name,text,type){
 window.RC_ask=ask;window.RC_saveFile=saveFile;
 
 const $=id=>document.getElementById(id);
-const APP_VERSION='2.15.2'; // keep in step with CHANGELOG.md
+const APP_VERSION='2.15.3'; // keep in step with CHANGELOG.md
 $('ver').textContent='v'+APP_VERSION;
 const MAXL=8;
 let L={},order=[],sel=0,sid=0,st={s:0,e:0,cap:0,b:0},fetchT=0,busy=false,dirty=true,hist=[],pend={};
@@ -918,7 +918,7 @@ function metUpd(){const m=+$('mode').value,row=$('metRow');if(m!=3&&m!=4){row.st
     if(i.dataset.opt&&n<mn)n='';else n=Math.max(mn,Math.min(mx,n));
     i.value=n;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}))})})();
 function wTotal(){const m=W.m;let t='–';
-  if(m==0)t=W.target?T('{0} reps',W.target):'–';
+  if(m==0){t=W.target?T('{0} reps',W.target):'–';if(W.target&&W.rr>0&&W.target>=W.rr){const q=Math.floor(W.target/W.rr),r=W.target%W.rr;t+=' · '+q+' × '+W.rr+(r?' + '+r:'')}}
   else if(m==1)t=fmt(W.cap)+(W.rr?' · '+T('1 round = {0} reps',W.rr):'');
   else if(m==2)t=fmt(W.cap)+' · '+T('every {0}',fmt(W.iv))+(W.per?' · '+T('{0} reps',W.per):'');
   else if(m==3||m==4)t=W.target?T('{0} reps',W.target):'–';
@@ -1337,6 +1337,7 @@ $('movAddIn').addEventListener('keydown',e=>{if(e.key=='Enter'){e.preventDefault
 $('movN').addEventListener('input',movCloud);$('chipL').addEventListener('input',movCloud);$('mode').addEventListener('change',movCloud);movCloud();
 // ---------- F-012: What's new, in plain words; shown once after an update and always in Settings ----------
 const NEWS=[
+ ['2.15.3',['For time with rounds: the Total line shows how the target splits into rounds, for example 35 reps · 3 × 11 + 2.'],['Ajalle kierroksilla: Yhteensä-rivi näyttää miten tavoite jakautuu kierroksiin, esimerkiksi 35 toistoa · 3 × 11 + 2.']],
  ['2.15.2',['The Ladder workout shows its sets as a Christmas tree: round 1 at the top with a star, round 12 at the bottom.'],['Porras-treeni näyttää sarjat joulukuusena: kierros 1 ylhäällä tähden alla, kierros 12 alimpana.']],
  ['2.15.1',['In a Chipper the + Add movement button sits right under the movement list, with Your own movement below it. The button is now orange and easier to notice.'],['Chipperissä + Lisää liike -painike on heti liikelistan alla ja Oma liike sen alla. Painike on nyt oranssi ja helpompi huomata.']],
  ['2.15.0',['New Ladder workout: pick up to 12 movements in order and the app builds the rounds. Round 1 is 1 of movement 1; round 2 is 2 of movement 2, then 1 of movement 1; and so on. With 12 movements that is 364 reps (the 12 Days of Christmas workout).'],['Uusi Porras-treeni: valitse enintään 12 liikettä järjestyksessä ja sovellus rakentaa kierrokset. Kierros 1 on 1 × liike 1; kierros 2 on 2 × liike 2, sitten 1 × liike 1; ja niin edelleen. 12 liikkeellä toistoja on 364 (12 joulupäivää -treeni).']],
