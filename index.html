@@ -698,7 +698,7 @@ function saveFile(name,text,type){
 window.RC_ask=ask;window.RC_saveFile=saveFile;
 
 const $=id=>document.getElementById(id);
-const APP_VERSION='2.15.7'; // keep in step with CHANGELOG.md
+const APP_VERSION='2.15.8'; // keep in step with CHANGELOG.md
 $('ver').textContent='v'+APP_VERSION;
 const MAXL=8;
 let L={},order=[],sel=0,sid=0,st={s:0,e:0,cap:0,b:0},fetchT=0,busy=false,dirty=true,hist=[],pend={};
@@ -734,7 +734,7 @@ async function poll(){
 function setConn(v){$('dot').className='dot'+(v?' on':'');$('conn').textContent=T(v?(window.RC_LOCAL?'phone only':'live'):'offline');
   $('connBox').style.display=window.RC_LOCAL&&v?'none':''}   // phone-only: nothing to report up here (it is in Settings > This phone); the counter: live / offline (2.6.3)
 async function cmd(c,extra=''){
-  try{const r=await fetch(`/api/cmd?c=${c}${extra}`);apply(await r.json());if(c==='reset'||c==='start')loadHist()}catch(e){setConn(false)}
+  try{const r=await fetch(`/api/cmd?c=${c}${extra}`);apply(await r.json());if(c==='reset'||c==='start')loadHist();if(c==='reset'&&st.s==0)wUI(true)}catch(e){setConn(false)}
 }
 const lanecmd=(c,id=sel)=>cmd(c,'&lane='+id);
 
@@ -927,7 +927,8 @@ function wTotal(){const m=W.m;let t='–';
 function wUI(send){W=wRead();wTotal();const m=W.m,sh=(id,v)=>{$(id).style.display=v?'':'none'};
   sh('capBox',m==1||m==2);sh('rrBox',m==0||m==1);sh('tgtBox',m==0||(m==3&&!W.list.length));sh('chipBox',m==3);sh('movOpen',m==3||m==4);movSync();$('movAddIn').placeholder=T('Your own movement');chipRows();$('chipSum').textContent=W.list.length?T(W.list.some(x=>x[2])?'{0} movements · {1} presses in total':'{0} movements · {1} reps in total',W.list.length,W.target):T('Optional: a list makes each movement a set of its own.');sh('emBox',m==2);sh('schBox',m==4&&!W.dl);const ll=$('ladList');ll.style.display=m==4&&W.dl?'':'none';if(m==4&&W.dl){if(W.names.length)ll.innerHTML=W.names.map((n,i)=>`<div class="lrow"><b>${i+1}</b><span>${esc(n)}</span><button type="button" data-i="${i}" aria-label="×">×</button></div>`).join('');else ll.textContent=T('Pick the movements in order: movement 1 is the first.')}sh('ivBox',m==5);$('mov').disabled=W.names.length>0;
   $('modeNote').textContent=T(m==4&&W.dl?W_NOTE[6]:W_NOTE[m]);metUpd();dirty=true;
-  if(send&&st.s==0)cmd('wod',wQS(W))}   // so that a workout started by the first rep uses this set-up
+  if(send&&st.s==0)cmd('wod',wQS(W));
+  else if(send&&st.s==4&&window.RC_CFG&&RC_CFG.wod&&RC_CFG.wod.role==='coach')cmd('reset')}   // so that a workout started by the first rep uses this set-up
 // the set-up that counts: the selector while nothing runs, otherwise what the counter reports
 const wC=()=>st.s==0?W:wS;
 const wSnap=()=>{const c=wC();return{m:c.m,target:c.target,per:c.per,iv:c.iv,wk:c.wk,rs:c.rs,parts:c.parts,mov:c.mov,names:c.names,list:c.list||[],dl:!!c.dl}};
@@ -1342,6 +1343,7 @@ $('movAddIn').addEventListener('keydown',e=>{if(e.key=='Enter'){e.preventDefault
 $('movN').addEventListener('input',movCloud);$('chipL').addEventListener('input',movCloud);$('mode').addEventListener('change',movCloud);movCloud();
 // ---------- F-012: What's new, in plain words; shown once after an update and always in Settings ----------
 const NEWS=[
+ ['2.15.8',['WOD Code: the athletes now see the coach\'s new workout before Start also after a finished workout. A change on the coach phone after a workout starts the next one (the finished session is saved to History), and Reset sends the set-up that is on screen.'],['WOD-koodi: urheilijat näkevät valmentajan uuden treenin ennen Startia myös valmiin treenin jälkeen. Muutos valmentajan puhelimessa valmiin treenin jälkeen aloittaa seuraavan (valmis kerta tallentuu historiaan) ja Reset lähettää ruudulla olevan valmistelun.']],
  ['2.15.7',['REPGrind WOD Codes now start with R (WODGrind codes start with W). A WODGrind code typed in REPGrind gets a clear message instead of searching forever.'],['REPGrindin WOD-koodit alkavat nyt R-kirjaimella (WODGrindin W:llä). WODGrind-koodi REPGrindissä antaa selvän viestin eikä jää etsimään.']],
  ['2.15.6',['WOD Code shows how many relays the phone is connected to (relays 10/10) while it looks for the other phone, and the bug report logs the WOD Code connection.'],['WOD-koodi näyttää, montako välityspalvelinta puhelin on yhdistänyt (välityspalvelimet 10/10), kun se etsii toista puhelinta, ja vikailmoituksen loki sisältää WOD-koodin yhteyden.']],
  ['2.15.5',['The Ladder help text says it works like the 12 days of Christmas workout.'],['Portaan ohjeteksti kertoo, että se toimii kuten 12 joulupäivää -treeni.']],
